@@ -1,0 +1,22 @@
+# Render 服务配置
+services:
+  - type: web
+    name: blog-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: gunicorn blogproject.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: DEBUG
+        value: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 4
+
+  - type: postgres
+    name: blog-db
+    plan: free
+    ipAllowList: []  # 允许所有IP
