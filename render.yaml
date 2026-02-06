@@ -1,9 +1,10 @@
-# Render 服务配置
+# Render Blueprint 配置
 services:
   - type: web
     name: blog-backend
     runtime: python
     plan: free
+    rootDir: backend
     buildCommand: pip install -r requirements-render.txt
     startCommand: gunicorn blogproject.wsgi:application
     envVars:
@@ -15,8 +16,12 @@ services:
         generateValue: true
       - key: WEB_CONCURRENCY
         value: 4
+      - key: DATABASE_URL
+        fromDatabase:
+          name: blog-db
+          property: connectionString
 
   - type: postgres
     name: blog-db
     plan: free
-    ipAllowList: []  # 允许所有IP
+    ipAllowList: []
